@@ -59,11 +59,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/stepan4002/plumbcheck"
-Documentation = "https://github.com/stepan4002/plumbcheck/blob/main/docs/FRAMEWORKS.md"
-Changelog = "https://github.com/stepan4002/plumbcheck/blob/main/CHANGELOG.md"
-Issues = "https://github.com/stepan4002/plumbcheck/issues"
-Playground = "https://stepan4002.github.io/plumbcheck/playground/"
+Homepage = "https://github.com/plumbnote/plumbcheck"
+Documentation = "https://github.com/plumbnote/plumbcheck/blob/main/docs/FRAMEWORKS.md"
+Changelog = "https://github.com/plumbnote/plumbcheck/blob/main/CHANGELOG.md"
+Issues = "https://github.com/plumbnote/plumbcheck/issues"
+Playground = "https://plumbnote.github.io/plumbcheck/playground/"
 
 [tool.setuptools]
 packages = ["plumbcheck"]

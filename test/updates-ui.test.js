@@ -37,7 +37,7 @@ async function page(t, desktop) {
   return { dom, $ };
 }
 
-const url = 'https://github.com/stepan4002/plumbcheck/releases/tag/v1.1.0';
+const url = 'https://github.com/plumbnote/plumbcheck/releases/tag/v1.1.0';
 
 test('a newer release shows a dismissible banner that links to the release page', async t => {
   const calls = [];

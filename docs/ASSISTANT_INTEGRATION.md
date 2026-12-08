@@ -115,7 +115,7 @@ Open **Settings → AI → MCP Servers**, click **Add Server**, and add a local 
 
 See Zed's [Model Context Protocol documentation](https://zed.dev/docs/ai/mcp#as-custom-servers) for the current settings UI and server status indicator.
 
-Other clients take the same `command` and `args`; check each client's current MCP documentation for its file location and format. Contributions for more clients are welcome in [#72](https://github.com/stepan4002/plumbcheck/issues/72).
+Other clients take the same `command` and `args`; check each client's current MCP documentation for its file location and format. Contributions for more clients are welcome in [#72](https://github.com/plumbnote/plumbcheck/issues/72).
 
 ## Workspace and connection file
 

@@ -174,7 +174,7 @@ export function createControlServer(call, options = {}) {
         const launch = options.launchApp ?? (async () => {
           const app = await findApp();
           // A hidden headless Studio would hold the workspace lock and stop the desktop app from opening, so only the app is started.
-          if (!app) throw new BridgeError("The PlumbCheck desktop app was not found. Install it from https://github.com/stepan4002/plumbcheck/releases, or run `npx plumbcheck studio` in a terminal and keep it open.", 'not-installed');
+          if (!app) throw new BridgeError("The PlumbCheck desktop app was not found. Install it from https://github.com/plumbnote/plumbcheck/releases, or run `npx plumbcheck studio` in a terminal and keep it open.", 'not-installed');
           await launchApp(app);
         });
         await launch();

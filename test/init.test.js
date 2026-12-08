@@ -23,7 +23,7 @@ test('the starter contract is valid, passes, and includes a must-not case', asyn
 
 test('the starter workflow uses the PlumbCheck action with the contract path', () => {
   const yaml = starterWorkflow();
-  assert.match(yaml, /uses: stepan4002\/plumbcheck@/);
+  assert.match(yaml, /uses: plumbnote\/plumbcheck@/);
   assert.match(yaml, new RegExp(`contract: ${CONTRACT_PATH.replace('/', '\\/')}`));
   assert.match(yaml, /node-version: 22/);
 });

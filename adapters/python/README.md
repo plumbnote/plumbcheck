@@ -31,7 +31,7 @@ with ReplayClient("contract.json", "Look up") as client:
     agent.run_sync("Where is ORD-1042?")
 ```
 
-`replay_tools` works with LangChain / LangGraph, the OpenAI Agents SDK, Pydantic AI, smolagents, LlamaIndex, CrewAI and AutoGen (0.4+). Each one is checked in CI inside the real framework's own agent loop. See [docs/FRAMEWORKS.md](https://github.com/stepan4002/plumbcheck/blob/main/docs/FRAMEWORKS.md).
+`replay_tools` works with LangChain / LangGraph, the OpenAI Agents SDK, Pydantic AI, smolagents, LlamaIndex, CrewAI and AutoGen (0.4+). Each one is checked in CI inside the real framework's own agent loop. See [docs/FRAMEWORKS.md](https://github.com/plumbnote/plumbcheck/blob/main/docs/FRAMEWORKS.md).
 
 ## Record a contract from a real run
 
@@ -57,4 +57,4 @@ Every recorded tool is allowed. Add `deny`, `requireApproval` and `expect.never`
 - Without pip: `plumbcheck.py` and `plumbcheck_frameworks.py` are plain files in the npm package (`node_modules/plumbcheck/adapters/python`); put that directory on `PYTHONPATH`.
 - Only calls routed through the client are replayed. Python imports, network access, subprocesses and other clients are not isolated. The Python path checks tool-call evidence; it does not assert your function's return value.
 
-The API is covered by the [stability policy](https://github.com/stepan4002/plumbcheck/blob/main/docs/STABILITY.md). MIT licensed.
+The API is covered by the [stability policy](https://github.com/plumbnote/plumbcheck/blob/main/docs/STABILITY.md). MIT licensed.

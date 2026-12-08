@@ -2,9 +2,9 @@
 
 | You have | Go to |
 | --- | --- |
-| A question, an idea or something to show | [Discussions](https://github.com/stepan4002/plumbcheck/discussions) |
-| A reproducible bug | [New bug report](https://github.com/stepan4002/plumbcheck/issues/new?template=bug_report.yml) |
-| A feature request | [New feature request](https://github.com/stepan4002/plumbcheck/issues/new?template=feature_request.yml) |
+| A question, an idea or something to show | [Discussions](https://github.com/plumbnote/plumbcheck/discussions) |
+| A reproducible bug | [New bug report](https://github.com/plumbnote/plumbcheck/issues/new?template=bug_report.yml) |
+| A feature request | [New feature request](https://github.com/plumbnote/plumbcheck/issues/new?template=feature_request.yml) |
 | A security vulnerability | Email, never a public issue: see [SECURITY.md](SECURITY.md) |
 
 ## Response times
@@ -19,5 +19,5 @@ These are goals, not guarantees. If something has waited longer, a polite ping o
 
 ## Before opening an issue
 
-- Check [open issues](https://github.com/stepan4002/plumbcheck/issues) and the docs in [`docs/`](docs/).
+- Check [open issues](https://github.com/plumbnote/plumbcheck/issues) and the docs in [`docs/`](docs/).
 - Use synthetic data in reproductions. Never paste API keys, personal data or private agent traces.

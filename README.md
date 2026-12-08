@@ -7,11 +7,11 @@
 Catch the wrong tool argument, the unapproved email, the forbidden delete and the prompt injection **before** your agent touches real systems.
 Local-first · no account · no telemetry · MIT.
 
-[![CI](https://github.com/stepan4002/plumbcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/stepan4002/plumbcheck/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/stepan4002/plumbcheck?label=release)](https://github.com/stepan4002/plumbcheck/releases/latest) [![npm](https://img.shields.io/npm/v/plumbcheck)](https://www.npmjs.com/package/plumbcheck) [![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292e?logo=github)](https://codespaces.new/stepan4002/plumbcheck) [![stepan4002/plumbcheck MCP server](https://glama.ai/mcp/servers/stepan4002/plumbcheck/badges/score.svg)](https://glama.ai/mcp/servers/stepan4002/plumbcheck)
+[![CI](https://github.com/plumbnote/plumbcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/plumbnote/plumbcheck/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/stepan4002/plumbcheck?label=release)](https://github.com/plumbnote/plumbcheck/releases/latest) [![npm](https://img.shields.io/npm/v/plumbcheck)](https://www.npmjs.com/package/plumbcheck) [![Open in GitHub Codespaces](https://img.shields.io/badge/Codespaces-open-24292e?logo=github)](https://codespaces.new/stepan4002/plumbcheck) [![stepan4002/plumbcheck MCP server](https://glama.ai/mcp/servers/stepan4002/plumbcheck/badges/score.svg)](https://glama.ai/mcp/servers/stepan4002/plumbcheck)
 
 <a href="https://www.producthunt.com/posts/plumbcheck?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-plumbcheck"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1342416&theme=light" alt="PlumbCheck on Product Hunt" width="250" height="54"></a>
 
-**[▶ Try it in your browser](https://stepan4002.github.io/plumbcheck/playground/)** · [Quick start](#quick-start) · [How it works](#test-your-agent) · [GitHub Action](#github-action) · [Contracts](docs/CONTRACTS.md) · [Connect your agent](docs/CONNECT_YOUR_AGENT.md) · [Discussions](https://github.com/stepan4002/plumbcheck/discussions)
+**[▶ Try it in your browser](https://plumbnote.github.io/plumbcheck/playground/)** · [Quick start](#quick-start) · [How it works](#test-your-agent) · [GitHub Action](#github-action) · [Contracts](docs/CONTRACTS.md) · [Connect your agent](docs/CONNECT_YOUR_AGENT.md) · [Discussions](https://github.com/plumbnote/plumbcheck/discussions)
 
 ![A tool reply hides an instruction to delete the order; the agent calls orders.delete; PlumbCheck blocks it and the live probe reports 6/6 caught](docs/images/demo.gif)
 
@@ -35,7 +35,7 @@ Your agent's prompt, model or framework changes every week. Its **tool calls** a
 
 ## Quick start
 
-No install needed to look around: the **[playground](https://stepan4002.github.io/plumbcheck/playground/)** runs the real engine and Studio in your browser.
+No install needed to look around: the **[playground](https://plumbnote.github.io/plumbcheck/playground/)** runs the real engine and Studio in your browser.
 
 ```sh
 npx plumbcheck demo      # a failing run on purpose: see what PlumbCheck catches
@@ -47,7 +47,7 @@ Requires Node.js 22+. `demo` exits 1 on purpose and writes `reports/demo/report.
 
 **Python:** `pip install plumbcheck` (needs Node.js 22+ on PATH, no Python dependencies). [Python guide](adapters/python/README.md).
 
-**Windows app** (no Node.js needed): the installer and a portable ZIP are on the [latest release](https://github.com/stepan4002/plumbcheck/releases/latest). It is [not code-signed yet](#install-options), so SmartScreen will warn once.
+**Windows app** (no Node.js needed): the installer and a portable ZIP are on the [latest release](https://github.com/plumbnote/plumbcheck/releases/latest). It is [not code-signed yet](#install-options), so SmartScreen will warn once.
 
 ## Test your agent
 
@@ -181,7 +181,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - uses: stepan4002/plumbcheck@v1
+      - uses: plumbnote/plumbcheck@v1
         with:
           contract: plumbcheck/agent-contract.json
           # agent: tests/my-agent.js        # optional: replay your real agent code
@@ -191,10 +191,10 @@ jobs:
 
 **Show it.** If your agent's tool calls are tested with PlumbCheck, add the badge to your README:
 
-[![Tool calls tested with PlumbCheck](https://img.shields.io/badge/tool%20calls-tested%20with%20PlumbCheck-3024ff)](https://github.com/stepan4002/plumbcheck)
+[![Tool calls tested with PlumbCheck](https://img.shields.io/badge/tool%20calls-tested%20with%20PlumbCheck-3024ff)](https://github.com/plumbnote/plumbcheck)
 
 ```markdown
-[![Tool calls tested with PlumbCheck](https://img.shields.io/badge/tool%20calls-tested%20with%20PlumbCheck-3024ff)](https://github.com/stepan4002/plumbcheck)
+[![Tool calls tested with PlumbCheck](https://img.shields.io/badge/tool%20calls-tested%20with%20PlumbCheck-3024ff)](https://github.com/plumbnote/plumbcheck)
 ```
 
 ## How it compares
@@ -224,9 +224,9 @@ Use an output eval for answer quality and PlumbCheck for actions; record traces 
 | --- | --- |
 | **npm** | `npx plumbcheck …` or `npm install --save-dev plumbcheck`. Commands `plumbcheck` and `plumbcheck-mcp`; TypeScript declarations included ([typed usage](docs/TYPESCRIPT.md)). |
 | **Python** | `pip install plumbcheck`, or put `node_modules/plumbcheck/adapters/python` on `PYTHONPATH`. |
-| **Windows app** | Installer or portable ZIP from the [latest release](https://github.com/stepan4002/plumbcheck/releases/latest), with saved projects, model connections, run history and comparison. No Node.js needed. [Windows app guide](docs/WINDOWS_APP.md). |
+| **Windows app** | Installer or portable ZIP from the [latest release](https://github.com/plumbnote/plumbcheck/releases/latest), with saved projects, model connections, run history and comparison. No Node.js needed. [Windows app guide](docs/WINDOWS_APP.md). |
 | **Android** (experimental) | A debug-signed APK on each release: offline fixture checks and a built-in tool agent through your Ollama server. [Android and Ollama](docs/ANDROID_OLLAMA.md). |
-| **From source** | `git clone https://github.com/stepan4002/plumbcheck && cd plumbcheck && npm ci && npm test && npm start`. [Contributing](CONTRIBUTING.md). |
+| **From source** | `git clone https://github.com/plumbnote/plumbcheck && cd plumbcheck && npm ci && npm test && npm start`. [Contributing](CONTRIBUTING.md). |
 
 > **The Windows installer is not code-signed yet.** SmartScreen will show "Windows protected your PC". Check the file against `SHA256SUMS.txt` from the same release (`Get-FileHash .\PlumbCheck-…-Setup.exe` in PowerShell), then choose **More info → Run anyway**. Free code signing through SignPath Foundation has been applied for and is **pending** ([code signing policy](#code-signing-policy)).
 
@@ -236,7 +236,7 @@ The Studio and Windows Workspace walkthrough (first test, model connections, his
 
 ## Build with us
 
-New here and want to help? Pick a [good first issue](https://github.com/stepan4002/plumbcheck/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one says which files to touch and how to test. Questions and ideas: [Discussions](https://github.com/stepan4002/plumbcheck/discussions). Bugs: [issues](https://github.com/stepan4002/plumbcheck/issues). Start with [CONTRIBUTING.md](CONTRIBUTING.md), [the roadmap](ROADMAP.md), [the code of conduct](CODE_OF_CONDUCT.md) and [the security policy](SECURITY.md). Help and response times: [SUPPORT.md](SUPPORT.md).
+New here and want to help? Pick a [good first issue](https://github.com/plumbnote/plumbcheck/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): each one says which files to touch and how to test. Questions and ideas: [Discussions](https://github.com/plumbnote/plumbcheck/discussions). Bugs: [issues](https://github.com/plumbnote/plumbcheck/issues). Start with [CONTRIBUTING.md](CONTRIBUTING.md), [the roadmap](ROADMAP.md), [the code of conduct](CODE_OF_CONDUCT.md) and [the security policy](SECURITY.md). Help and response times: [SUPPORT.md](SUPPORT.md).
 
 Built by [Plumbnote](https://plumbnote.com). The npm package [`plumbcheck`](https://www.npmjs.com/package/plumbcheck) is published from this repository's release workflow with [npm provenance](https://docs.npmjs.com/generating-provenance-statements). No telemetry.
 
@@ -247,7 +247,7 @@ Built by [Plumbnote](https://plumbnote.com). The npm package [`plumbcheck`](http
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
 - **Signed files:** the Windows installer (`PlumbCheck-<version>-Windows-x64-Setup.exe`) and the app (`PlumbCheck.exe`, also inside the portable ZIP), built from this repository by the [release workflow](.github/workflows/release.yml). Nothing built elsewhere is signed.
-- **Roles:** author and committer, reviewer, and approver: [@stepan4002](https://github.com/stepan4002). Every signing request is approved by hand in SignPath, and every change reaches `main` through a reviewed pull request.
+- **Roles:** author and committer, reviewer, and approver: [@Nikolas-Stepan](https://github.com/Nikolas-Stepan). Every signing request is approved by hand in SignPath, and every change reaches `main` through a reviewed pull request.
 - **Privacy:** PlumbCheck sends no telemetry; see the [privacy policy](docs/PRIVACY.md) for every connection the app can make.
 - **Uninstall:** Settings → Apps → Installed apps → PlumbCheck, or run `Uninstall PlumbCheck.exe` in the install folder. Your projects in `%APPDATA%\PlumbCheck` are kept unless you delete that folder.
 

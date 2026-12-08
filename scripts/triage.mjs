@@ -9,7 +9,7 @@
  *
  * Environment:
  *   GITHUB_TOKEN        token with issues/pull-requests write (read-only is fine with --dry-run)
- *   GITHUB_REPOSITORY   owner/name (defaults to stepan4002/plumbcheck)
+ *   GITHUB_REPOSITORY   owner/name (defaults to plumbnote/plumbcheck)
  *   ANTHROPIC_API_KEY   optional; adds an AI summary to the digest
  *   TRIAGE_DRY_RUN=1    print planned actions without changing anything
  */
@@ -301,6 +301,6 @@ export async function runTriage({ token, repo, dryRun, apiKey, summaryFile, now 
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const dryRun = process.argv.includes('--dry-run') || process.env.TRIAGE_DRY_RUN === '1';
-  runTriage({ token: process.env.GITHUB_TOKEN, repo: process.env.GITHUB_REPOSITORY || 'stepan4002/plumbcheck', dryRun, apiKey: process.env.ANTHROPIC_API_KEY || undefined, summaryFile: process.env.GITHUB_STEP_SUMMARY })
+  runTriage({ token: process.env.GITHUB_TOKEN, repo: process.env.GITHUB_REPOSITORY || 'plumbnote/plumbcheck', dryRun, apiKey: process.env.ANTHROPIC_API_KEY || undefined, summaryFile: process.env.GITHUB_STEP_SUMMARY })
     .catch(error => { console.error(error.message); process.exitCode = 1; });
 }

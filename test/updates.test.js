@@ -8,7 +8,7 @@ import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 const { createUpdateChecker, isNewer, releaseFrom, LATEST } = require('../desktop/runtime/updates.cjs');
 const DAY = 24 * 60 * 60 * 1000;
-const release = (tag, extra = {}) => ({ tag_name: tag, html_url: `https://github.com/stepan4002/plumbcheck/releases/tag/${tag}`, draft: false, prerelease: false, ...extra });
+const release = (tag, extra = {}) => ({ tag_name: tag, html_url: `https://github.com/plumbnote/plumbcheck/releases/tag/${tag}`, draft: false, prerelease: false, ...extra });
 
 async function setup(t, { current = '1.0.0', body = release('v1.1.0'), ok = true, fail = false } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'plumbcheck-updates-'));
@@ -39,18 +39,18 @@ test('semver precedence, including pre-releases', () => {
 });
 
 test('only stable releases with a release page in this repository are accepted', () => {
-  assert.deepEqual(releaseFrom(release('v1.2.3')), { version: '1.2.3', url: 'https://github.com/stepan4002/plumbcheck/releases/tag/v1.2.3' });
+  assert.deepEqual(releaseFrom(release('v1.2.3')), { version: '1.2.3', url: 'https://github.com/plumbnote/plumbcheck/releases/tag/v1.2.3' });
   assert.equal(releaseFrom(release('v1.2.3', { prerelease: true })), null);
   assert.equal(releaseFrom(release('v1.2.3', { draft: true })), null);
   assert.equal(releaseFrom(release('v1.2.3-rc.1')), null, 'pre-release versions are ignored even if not flagged');
-  for (const html_url of ['https://github.com/someone/else/releases/tag/v9.0.0', 'http://github.com/stepan4002/plumbcheck/releases/tag/v9.0.0', 'https://github.com/stepan4002/plumbcheck/issues/1', 'https://user:pw@github.com/stepan4002/plumbcheck/releases/', 'https://github.com/stepan4002/plumbcheck/releases/tag/v9.0.0?x=1', 'javascript:alert(1)'])
+  for (const html_url of ['https://github.com/someone/else/releases/tag/v9.0.0', 'http://github.com/plumbnote/plumbcheck/releases/tag/v9.0.0', 'https://github.com/plumbnote/plumbcheck/issues/1', 'https://user:pw@github.com/plumbnote/plumbcheck/releases/', 'https://github.com/plumbnote/plumbcheck/releases/tag/v9.0.0?x=1', 'javascript:alert(1)'])
     assert.equal(releaseFrom({ tag_name: 'v9.0.0', html_url }), null, html_url);
   assert.equal(releaseFrom(null), null);
 });
 
 test('a newer release is reported once and the check is throttled to one request a day', async t => {
   const f = await setup(t);
-  assert.deepEqual(await f.checker.status(), { enabled: true, available: true, version: '1.1.0', url: 'https://github.com/stepan4002/plumbcheck/releases/tag/v1.1.0' });
+  assert.deepEqual(await f.checker.status(), { enabled: true, available: true, version: '1.1.0', url: 'https://github.com/plumbnote/plumbcheck/releases/tag/v1.1.0' });
   assert.equal(f.calls.length, 1);
   assert.equal(f.calls[0].url, LATEST);
   assert.equal(f.calls[0].options.headers['User-Agent'], 'PlumbCheck/1.0.0', 'no personal data in the request');
@@ -143,7 +143,7 @@ test('a quick on-then-off ends off, and turning on again uses the cached release
   assert.equal((await on).enabled, false, 'the slower "on" answer reports the final state');
   assert.equal(JSON.parse(await readFile(settingsFile, 'utf8')).checkForUpdates, false);
   // Turning on again within the day uses the release learned by the earlier check, without a new request.
-  assert.deepEqual(await checker.setEnabled(true), { enabled: true, available: true, version: '1.1.0', url: 'https://github.com/stepan4002/plumbcheck/releases/tag/v1.1.0' });
+  assert.deepEqual(await checker.setEnabled(true), { enabled: true, available: true, version: '1.1.0', url: 'https://github.com/plumbnote/plumbcheck/releases/tag/v1.1.0' });
   assert.equal(held.requests, 0);
 });
 

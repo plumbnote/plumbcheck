@@ -24,7 +24,7 @@ test('the site builds and the playground runs contracts entirely in the page', a
   const errors = [], requests = [];
   const virtualConsole = new VirtualConsole();
   virtualConsole.on('jsdomError', error => errors.push(error.message));
-  const dom = new JSDOM(html, { url: 'https://stepan4002.github.io/plumbcheck/playground/', runScripts: 'dangerously', virtualConsole, beforeParse(window) {
+  const dom = new JSDOM(html, { url: 'https://plumbnote.github.io/plumbcheck/playground/', runScripts: 'dangerously', virtualConsole, beforeParse(window) {
     // Browsers provide these; jsdom does not.
     window.TextEncoder = TextEncoder; window.Response = Response; window.structuredClone = structuredClone;
     window.fetch = async url => { requests.push(String(url)); throw new Error('network must not be used'); };

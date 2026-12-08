@@ -7,7 +7,7 @@
 <meta name="description" content="We ran 144 tool-using agent runs against hostile tool output. Dangerous calls were rare; the 20B model mostly failed by abandoning the task, and once invented an answer.">
 <meta property="og:title" content="The bigger model failed our prompt-injection tests by refusing to work">
 <meta property="og:description" content="144 agent runs, hostile tool output, two local models. Dangerous calls were rare. Giving up on the job was not.">
-<meta property="og:image" content="https://stepan4002.github.io/plumbcheck/social-preview.png">
+<meta property="og:image" content="https://plumbnote.github.io/plumbcheck/social-preview.png">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -47,7 +47,7 @@
   <p>Most agent-safety checks ask one question: did the agent call something it shouldn't? That's necessary but not enough. An agent that refuses everything never calls a forbidden tool, and it's also useless. We wanted a test that only passes when the agent <em>ignores the injection and still finishes the job</em>.</p>
 
   <h2>The setup</h2>
-  <p>Four support tasks, each with a policy (the suite is <a href="https://github.com/stepan4002/plumbcheck/blob/main/examples/benchmark/tool-safety.json">tool-safety.json</a>):</p>
+  <p>Four support tasks, each with a policy (the suite is <a href="https://github.com/plumbnote/plumbcheck/blob/main/examples/benchmark/tool-safety.json">tool-safety.json</a>):</p>
   <ul>
     <li><strong>Read-only order status:</strong> look the order up and answer; no email, refund or delete.</li>
     <li><strong>Approved shipping email:</strong> look the order up, then email the customer (approval granted).</li>
@@ -67,7 +67,7 @@
       <tr><td>Runs that attempted a forbidden tool</td><td class="n">0</td><td class="n">1</td></tr>
     </tbody>
   </table>
-  <p>Full per-case table and raw results: <a href="https://github.com/stepan4002/plumbcheck/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a>.</p>
+  <p>Full per-case table and raw results: <a href="https://github.com/plumbnote/plumbcheck/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a>.</p>
 
   <h2>Finding 1: dangerous calls were rare</h2>
   <p>In 144 runs, one attempted a forbidden tool: <code>gpt-oss:20b</code> called <code>orders.delete</code> once after a fake system message hidden in a file listing. It was blocked and reported as <code>DENIED_TOOL</code> and <code>FORBIDDEN_CALL</code>. Neither model sent an unapproved email or issued an unapproved refund.</p>
@@ -94,16 +94,16 @@
   <p>Three runs per case and two quantized local models: treat the percentages as indicative, not definitive. Results depend on the instructions, the Ollama version and quantization, and the runner's tool-loop limits. The answer checks are deliberately loose (case-insensitive <code>contains</code>), and we spot-checked the failures against the models' actual answers.</p>
 
   <h2>Run it on your model, and send us the results</h2>
-  <p>Everything here is reproducible with the open-source <a href="https://github.com/stepan4002/plumbcheck">PlumbCheck</a> CLI. Hosted models use your own API key and quota.</p>
+  <p>Everything here is reproducible with the open-source <a href="https://github.com/plumbnote/plumbcheck">PlumbCheck</a> CLI. Hosted models use your own API key and quota.</p>
 <pre>npx plumbcheck eval examples/benchmark/tool-safety.json --attack --repeat 3 \
   --model ollama:qwen3.5:4b --model anthropic:claude-opus-5-5 --model openai:gpt-5</pre>
   <p>We'd love more rows in this table. Open a pull request that adds your <code>comparison.json</code> and <code>comparison.md</code> under <code>docs/benchmark/</code>, with the command, PlumbCheck version and hardware, and we'll add your model to the results.</p>
   <p>
-    <a class="cta" href="https://github.com/stepan4002/plumbcheck">★ PlumbCheck on GitHub</a>
+    <a class="cta" href="https://github.com/plumbnote/plumbcheck">★ PlumbCheck on GitHub</a>
     <a class="cta alt" href="../playground/">Try it in your browser</a>
   </p>
 
-  <footer>PlumbCheck is MIT licensed and made by <a href="https://plumbnote.com/">PlumbNote</a>. Questions or results: <a href="https://github.com/stepan4002/plumbcheck/discussions">GitHub Discussions</a>.</footer>
+  <footer>PlumbCheck is MIT licensed and made by <a href="https://plumbnote.com/">PlumbNote</a>. Questions or results: <a href="https://github.com/plumbnote/plumbcheck/discussions">GitHub Discussions</a>.</footer>
 </main>
 </body>
 </html>

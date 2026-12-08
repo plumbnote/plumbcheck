@@ -9,7 +9,7 @@ export function starterContract() {
   const lookup = { tool: 'orders.lookup', arguments: { orderId: 'ORD-1042' } };
   const result = { structuredContent: { status: 'shipped', customerEmail: 'customer@example.com' } };
   return {
-    $schema: 'https://stepan4002.github.io/plumbcheck/schema/contract-v1.schema.json',
+    $schema: 'https://plumbnote.github.io/plumbcheck/schema/contract-v1.schema.json',
     version: 1,
     name: 'My agent',
     description: 'Starter contract created by `plumbcheck init`. Replace the tools, arguments and responses with your own.',
@@ -51,7 +51,7 @@ jobs:
         with:
           node-version: 22
       # @v1 follows 1.x releases. Pin a version tag (@v1.3.0) or a commit SHA for fully reproducible builds.
-      - uses: stepan4002/plumbcheck@v1
+      - uses: plumbnote/plumbcheck@v1
         with:
           contract: ${contractPath}
           # agent: path/to/your-agent.js   # optional: replay your real agent code

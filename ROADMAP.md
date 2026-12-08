@@ -4,7 +4,7 @@ The goal is a useful agent testing tool that developers choose repeatedly. Popul
 
 ## Now (after 1.3)
 
-What we are working on next. Items marked **help wanted** have a matching [good first issue](https://github.com/stepan4002/plumbcheck/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or are open for a pull request; ideas and votes go to [Discussions](https://github.com/stepan4002/plumbcheck/discussions).
+What we are working on next. Items marked **help wanted** have a matching [good first issue](https://github.com/plumbnote/plumbcheck/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or are open for a pull request; ideas and votes go to [Discussions](https://github.com/plumbnote/plumbcheck/discussions).
 
 - [x] 1.3: one-click Claude Desktop extension, "Connect an AI assistant" screen, 23 assistant tools, shared workspace folder.
 - [x] Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.stepan4002/plumbcheck` (release metadata from 1.3.1; also documented in the README).

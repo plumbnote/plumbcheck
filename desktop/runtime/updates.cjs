@@ -4,8 +4,8 @@ const { readFile, writeFile, unlink } = require('node:fs/promises');
 const { replaceFile } = require('./replace-file.cjs');
 const { randomUUID } = require('node:crypto');
 
-const LATEST = 'https://api.github.com/repos/stepan4002/plumbcheck/releases/latest';
-const RELEASE_PAGES = 'https://github.com/stepan4002/plumbcheck/releases/';
+const LATEST = 'https://api.github.com/repos/plumbnote/plumbcheck/releases/latest';
+const RELEASE_PAGES = 'https://github.com/plumbnote/plumbcheck/releases/';
 const DAY = 24 * 60 * 60 * 1000;
 const defaults = Object.freeze({ checkForUpdates: true, lastUpdateCheck: null, latestRelease: null });
 

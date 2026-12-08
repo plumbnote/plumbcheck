@@ -14,7 +14,7 @@ Experimental surfaces (the Android app, `plumbcheck-sync`, the assistant-host pl
 
 Report privately, never in a public issue, discussion or pull request:
 
-- **Preferred:** GitHub private vulnerability reporting at <https://github.com/stepan4002/plumbcheck/security/advisories/new>.
+- **Preferred:** GitHub private vulnerability reporting at <https://github.com/plumbnote/plumbcheck/security/advisories/new>.
 - **Or email** hello@plumbnote.com with the subject **PlumbCheck security**.
 
 Include the version, your platform, and the smallest reproduction you can, using synthetic data. Do not send real credentials, personal data or private agent traces.

@@ -13,7 +13,7 @@ function external(url) {
     const parsed = new URL(url);
     return parsed.protocol === 'https:' && !parsed.username && !parsed.password &&
       ((parsed.hostname === 'plumbnote.com' && parsed.pathname === '/') ||
-       (parsed.hostname === 'github.com' && (parsed.pathname === '/stepan4002/plumbcheck' || parsed.pathname.startsWith('/stepan4002/plumbcheck/'))));
+       (parsed.hostname === 'github.com' && ['/plumbnote/plumbcheck', '/stepan4002/plumbcheck'].some(base => parsed.pathname === base || parsed.pathname.startsWith(base + '/'))));
   } catch { return false; }
 }
 
@@ -130,7 +130,7 @@ async function start() {
     { label: 'File', submenu: [{ role: 'quit' }] },
     { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'redo' }, { type: 'separator' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
     { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'togglefullscreen' }] },
-    { label: 'Help', submenu: [{ label: 'About PlumbCheck', click: () => dialog.showMessageBox(window, { type: 'info', title: 'PlumbCheck', message: `PlumbCheck ${app.getVersion()}`, detail: 'By Plumbnote · MIT licensed\nLocal tool-call regression testing. Replay covers intercepted calls; it is not a sandbox for agent code.\nIncludes Electron and Chromium; their license notices ship with the application.' }) }, { label: 'Source and documentation', click: () => shell.openExternal('https://github.com/stepan4002/plumbcheck') }] },
+    { label: 'Help', submenu: [{ label: 'About PlumbCheck', click: () => dialog.showMessageBox(window, { type: 'info', title: 'PlumbCheck', message: `PlumbCheck ${app.getVersion()}`, detail: 'By Plumbnote · MIT licensed\nLocal tool-call regression testing. Replay covers intercepted calls; it is not a sandbox for agent code.\nIncludes Electron and Chromium; their license notices ship with the application.' }) }, { label: 'Source and documentation', click: () => shell.openExternal('https://github.com/plumbnote/plumbcheck') }] },
   ]));
   window.once('ready-to-show', () => window.show());
   window.on('closed', () => { window = null; app.quit(); });

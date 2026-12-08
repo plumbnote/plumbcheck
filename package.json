@@ -6,13 +6,13 @@
   "type": "module",
   "license": "MIT",
   "author": "Plumbnote <hello@plumbnote.com>",
-  "homepage": "https://github.com/stepan4002/plumbcheck#readme",
+  "homepage": "https://github.com/plumbnote/plumbcheck#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stepan4002/plumbcheck.git"
+    "url": "git+https://github.com/plumbnote/plumbcheck.git"
   },
   "bugs": {
-    "url": "https://github.com/stepan4002/plumbcheck/issues"
+    "url": "https://github.com/plumbnote/plumbcheck/issues"
   },
   "engines": {
     "node": ">=22"

@@ -40,4 +40,4 @@ Uninstalling the Windows app removes the program but keeps `%APPDATA%\PlumbCheck
 
 ## Changes and contact
 
-Changes to this policy are listed in [CHANGELOG.md](../CHANGELOG.md). For questions, open an issue at <https://github.com/stepan4002/plumbcheck/issues>. Report security problems privately as described in [SECURITY.md](../SECURITY.md).
+Changes to this policy are listed in [CHANGELOG.md](../CHANGELOG.md). For questions, open an issue at <https://github.com/plumbnote/plumbcheck/issues>. Report security problems privately as described in [SECURITY.md](../SECURITY.md).

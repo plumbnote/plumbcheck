@@ -32,7 +32,7 @@ async function exampleContracts() {
 }
 
 test('the schema id matches its published Pages URL', () => {
-  assert.equal(schema.$id, 'https://stepan4002.github.io/plumbcheck/schema/contract-v1.schema.json');
+  assert.equal(schema.$id, 'https://plumbnote.github.io/plumbcheck/schema/contract-v1.schema.json');
 });
 
 test('every example contract passes both the validator and the schema', async () => {

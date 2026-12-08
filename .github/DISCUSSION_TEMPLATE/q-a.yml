@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for asking! Many answers are already in the in-app **Guide** (run `npx plumbcheck studio` and press `?`) and in [docs/TROUBLESHOOTING.md](https://github.com/stepan4002/plumbcheck/blob/main/docs/TROUBLESHOOTING.md).
+        Thanks for asking! Many answers are already in the in-app **Guide** (run `npx plumbcheck studio` and press `?`) and in [docs/TROUBLESHOOTING.md](https://github.com/plumbnote/plumbcheck/blob/main/docs/TROUBLESHOOTING.md).
         Please use synthetic data only: never paste API keys, secrets or private traces.
   - type: textarea
     id: goal

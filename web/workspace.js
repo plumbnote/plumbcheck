@@ -254,7 +254,7 @@ export function startWorkspaceUI(scenarios, mountScenarioBuilder) {
   if (typeof desktop?.updateStatus === 'function' && typeof desktop?.setUpdateChecks === 'function') {
     let shownUpdate = null, dismissedUpdate = null;
     const showUpdate = status => {
-      const url = typeof status?.url === 'string' && status.url.startsWith('https://github.com/stepan4002/plumbcheck/releases/') ? status.url : null;
+      const url = typeof status?.url === 'string' && status.url.startsWith('https://github.com/plumbnote/plumbcheck/releases/') ? status.url : null;
       $('update-toggle').checked = status?.enabled !== false;
       shownUpdate = status?.available && url && typeof status.version === 'string' ? status.version : null;
       $('update-banner').hidden = !shownUpdate || shownUpdate === dismissedUpdate;
