@@ -58,3 +58,15 @@ test('the Windows user-data location stays pinned (moving it would orphan 0.2 wo
   const main = await readFile(new URL('../desktop/runtime/main.cjs', import.meta.url), 'utf8');
   assert.ok(main.includes("app.setPath('userData', path.join(app.getPath('appData'), 'PlumbCheck'));"), 'main.cjs must keep %APPDATA%\\PlumbCheck');
 });
+
+test('the desktop app opens only plumbnote/plumbcheck GitHub links, not the freed stepan4002 name', async () => {
+  const main = await readFile(new URL('../desktop/runtime/main.cjs', import.meta.url), 'utf8');
+  const source = main.match(/function external\(url\) \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(source, 'main.cjs must define external(url)');
+  const external = new Function(`${source}; return external;`)();
+  assert.equal(external('https://github.com/plumbnote/plumbcheck/releases/latest'), true);
+  assert.equal(external('https://github.com/plumbnote/plumbcheck'), true);
+  assert.equal(external('https://github.com/stepan4002/plumbcheck/releases/latest'), false);
+  assert.equal(external('https://github.com/stepan4002/plumbcheck'), false);
+  assert.equal(external('https://github.com/plumbnote/plumbcheck-evil'), false);
+});
