@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": { "test": "node --test check.mjs" },
   "devDependencies": {
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "typescript-legacy": "npm:typescript@5.9.3"
   }
 }
