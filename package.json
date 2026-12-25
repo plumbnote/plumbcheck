@@ -127,7 +127,7 @@
     "@ai-sdk/anthropic": "4.0.119",
     "@ai-sdk/google": "4.0.137",
     "@ai-sdk/openai": "4.0.133",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "ai": "7.1.4",
     "zod": "4.6.7"
   },
