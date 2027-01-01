@@ -21,7 +21,7 @@ inputs:
     required: false
     default: 'true'
   upload:
-    description: Upload the report directory as a workflow artifact.
+    description: Upload only the reports produced by this run as a workflow artifact.
     required: false
     default: 'true'
   artifact-name:
@@ -70,7 +70,9 @@ runs:
         PC_OUT: ${{ inputs.out }}
         PC_SUMMARY: ${{ inputs.summary }}
       run: |
-        args=(run "$PC_CONTRACT" --out "$PC_OUT")
+        # A replay can exit with status 1 before writing any reports. Never reuse old evidence.
+        evidence=$(mktemp -d "$RUNNER_TEMP/plumbcheck.XXXXXXXX")
+        args=(run "$PC_CONTRACT" --out "$evidence")
         if [ -n "$PC_AGENT" ]; then args+=(--agent "$PC_AGENT"); fi
         if [ "$PC_SUMMARY" = "true" ]; then args+=(--summary); fi
         set +e
@@ -79,15 +81,27 @@ runs:
         set -e
         echo "exit-code=$code" >> "$GITHUB_OUTPUT"
         if [ "$code" -eq 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi
-        if [ "$code" -le 1 ]; then echo "reportable=true" >> "$GITHUB_OUTPUT"; else echo "reportable=false" >> "$GITHUB_OUTPUT"; fi
-        if [ "$code" -eq 1 ]; then echo "::error title=PlumbCheck::Agent regression caught. Open the job summary or the $PC_OUT artifact for evidence."; fi
+        reports=("$evidence/report.html" "$evidence/report.json" "$evidence/junit.xml" "$evidence/report.md")
+        complete=true
+        for report in "${reports[@]}"; do
+          [ -s "$report" ] || complete=false
+        done
+        if [ "$code" -le 1 ] && [ "$complete" = true ]; then
+          mkdir -p -- "$PC_OUT"
+          cp -- "${reports[@]}" "$PC_OUT/"
+          echo "evidence-dir=$evidence" >> "$GITHUB_OUTPUT"
+          echo "reportable=true" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 1 ]; then echo "::error title=PlumbCheck::Agent regression caught. Open the job summary or the $PC_OUT artifact for evidence."; fi
+        else
+          echo "reportable=false" >> "$GITHUB_OUTPUT"
+        fi
         exit 0
     - name: Comment on the pull request
       if: always() && steps.run.outputs.reportable == 'true' && (inputs.comment == 'true' || (inputs.comment == 'auto' && (github.event_name == 'pull_request' || github.event_name == 'pull_request_target')))
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github-token }}
-        PC_OUT: ${{ inputs.out }}
+        PC_OUT: ${{ steps.run.outputs.evidence-dir }}
         PC_KEY: ${{ inputs.artifact-name }}
       run: node "$GITHUB_ACTION_PATH/scripts/action-comment.mjs" "$PC_OUT/report.md" "$PC_KEY"
     - name: Upload evidence
@@ -95,7 +109,7 @@ runs:
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: ${{ inputs.artifact-name }}
-        path: ${{ inputs.out }}
+        path: ${{ steps.run.outputs.evidence-dir }}
         if-no-files-found: ignore
     - name: Apply runner exit status
       shell: bash

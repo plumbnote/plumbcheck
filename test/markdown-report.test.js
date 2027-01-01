@@ -60,30 +60,84 @@ test('the GitHub Action definition runs the bundled CLI and exposes outputs', as
   for (const script of scripts) assert.doesNotMatch(script, /\$\{\{\s*inputs\./);
 });
 
+function actionScript(action, name) {
+  const step = action.split(`    - name: ${name}\n`)[1]?.split('\n    - name: ')[0];
+  const run = step?.split('      run: |\n')[1];
+  assert.ok(run, name);
+  return run.replace(/^        /gm, '');
+}
+
+test('the Action publishes only fresh evidence when two runs share an output directory', {
+  skip: process.platform === 'win32' && 'Exercises the Bash steps of the Ubuntu action self-test.',
+}, async t => {
+  const action = await readFile(join(root, 'action.yml'), 'utf8');
+  const directory = await mkdtemp(join(tmpdir(), 'plumbcheck-action-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const out = join(directory, 'shared reports');
+  await mkdir(out);
+  await writeFile(join(out, 'unrelated.txt'), 'keep');
+  const run = async (name, contract, agent = '') => {
+    const output = join(directory, name);
+    const env = {
+      ...process.env, GITHUB_ACTION_PATH: root, GITHUB_OUTPUT: output, RUNNER_TEMP: directory,
+      PC_CONTRACT: join(root, 'examples/customer-support', contract), PC_OUT: out, PC_AGENT: agent, PC_SUMMARY: 'false',
+    };
+    const step = spawnSync('bash', ['-e', '-c', actionScript(action, 'Run PlumbCheck')], { env, encoding: 'utf8' });
+    assert.equal(step.status, 0, step.stderr);
+    const outputs = await readFile(output, 'utf8');
+    return Object.fromEntries(outputs.trim().split('\n').map(line => line.split('=')));
+  };
+
+  const first = await run('safe', 'safe.json');
+  assert.equal(first['exit-code'], '0');
+  const previous = await readFile(join(out, 'report.md'), 'utf8');
+  const invalid = await run('invalid', 'missing.json');
+  assert.equal(invalid['exit-code'], '2');
+  assert.equal(invalid.reportable, 'false');
+  assert.equal(invalid['evidence-dir'], undefined);
+
+  // Exit 1 can also mean the replay stopped before it wrote any reports.
+  const early = join(directory, 'early.mjs');
+  await writeFile(early, 'process.exit(1);');
+  const stopped = await run('stopped', 'agent-contract.json', early);
+  assert.equal(stopped['exit-code'], '1');
+  assert.equal(stopped.reportable, 'false');
+  assert.equal(stopped['evidence-dir'], undefined);
+  assert.equal(await readFile(join(out, 'report.md'), 'utf8'), previous);
+
+  const regression = await run('regression', 'regression.json');
+  assert.equal(regression['exit-code'], '1');
+  assert.notEqual(first['evidence-dir'], regression['evidence-dir']);
+  for (const result of [first, regression]) {
+    assert.equal(result.reportable, 'true');
+    assert.deepEqual((await readdir(result['evidence-dir'])).sort(), ['junit.xml', 'report.html', 'report.json', 'report.md']);
+  }
+  const current = await readFile(join(regression['evidence-dir'], 'report.md'), 'utf8');
+  assert.match(current, /ARGUMENT_MISMATCH/);
+  assert.equal(await readFile(join(out, 'report.md'), 'utf8'), current);
+  assert.equal(await readFile(join(out, 'unrelated.txt'), 'utf8'), 'keep');
+  assert.match(action, /PC_OUT: \$\{\{ steps\.run\.outputs\.evidence-dir \}\}/);
+  assert.match(action, /path: \$\{\{ steps\.run\.outputs\.evidence-dir \}\}/);
+});
+
 test('the GitHub Action fails for infrastructure exits and publishes only completed reports', {
   skip: process.platform === 'win32' && 'Exercises the Bash steps of the Ubuntu action self-test.',
 }, async t => {
   const action = await readFile(join(root, 'action.yml'), 'utf8');
-  const script = name => {
-    const step = action.split(`    - name: ${name}\n`)[1]?.split('\n    - name: ')[0];
-    const run = step?.split('      run: |\n')[1];
-    assert.ok(run, name);
-    return run.replace(/^        /gm, '');
-  };
   const directory = await mkdtemp(join(tmpdir(), 'plumbcheck-action-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   await mkdir(join(directory, 'bin'));
   await writeFile(join(directory, 'bin', 'plumbcheck.js'), 'process.exit(Number(process.env.TEST_EXIT_CODE));');
   for (const code of [0, 1, 2, 137]) {
     const stepOutput = join(directory, `output-${code}`);
-    const env = { ...process.env, GITHUB_ACTION_PATH: directory, GITHUB_OUTPUT: stepOutput, TEST_EXIT_CODE: String(code) };
-    const run = spawnSync('bash', ['-e', '-c', script('Run PlumbCheck')], { env, encoding: 'utf8' });
+    const env = { ...process.env, GITHUB_ACTION_PATH: directory, GITHUB_OUTPUT: stepOutput, RUNNER_TEMP: directory, TEST_EXIT_CODE: String(code) };
+    const run = spawnSync('bash', ['-e', '-c', actionScript(action, 'Run PlumbCheck')], { env, encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
     const outputs = await readFile(stepOutput, 'utf8');
     assert.match(outputs, new RegExp(`^exit-code=${code}$`, 'm'));
-    assert.match(outputs, new RegExp(`^reportable=${code <= 1}$`, 'm'));
+    assert.match(outputs, /^reportable=false$/m); // The stub exits without writing any reports.
     for (const fail of ['true', 'false']) {
-      const result = spawnSync('bash', ['-e', '-c', script('Apply runner exit status')], {
+      const result = spawnSync('bash', ['-e', '-c', actionScript(action, 'Apply runner exit status')], {
         env: { ...env, PC_EXIT_CODE: String(code), PC_FAIL_ON_REGRESSION: fail }, encoding: 'utf8',
       });
       assert.equal(result.status, code === 1 && fail === 'false' ? 0 : code, result.stderr);
